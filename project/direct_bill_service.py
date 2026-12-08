@@ -37,6 +37,7 @@ MONTH_NAMES = [
 ]
 
 BI_MONTHLY_MONTHS = ["February", "April", "June", "August", "October", "December"]
+VALID_DEMONEWPDF_AREAS = ("Ahmedabad", "Diu", "Daman", "Veraval")
 
 
 class DirectBillValidationError(Exception):
@@ -267,11 +268,24 @@ def validate_user_inputs(data: Dict[str, Any]) -> Dict[str, Any]:
     else:
         canonical_bill_type = "Torrent Bill"
 
+    # 12. Area (NEW DEMONEWPDF / Torrent Bill)
+    raw_area = str(data.get("area") or "").strip()
+    if not raw_area:
+        validated_area = "Diu"
+    else:
+        matched_area = next((a for a in VALID_DEMONEWPDF_AREAS if a.lower() == raw_area.lower()), None)
+        if canonical_bill_type != "PGVCL Bill" and matched_area is None:
+            raise DirectBillValidationError(
+                f"Invalid Area '{raw_area}'. Must be one of: {', '.join(VALID_DEMONEWPDF_AREAS)}."
+            )
+        validated_area = matched_area or raw_area
+
     return {
         "bill_type": canonical_bill_type,
         "customer_id": raw_cust_id,
         "consumer_name": raw_name.upper(),
         "address": raw_address,
+        "area": validated_area,
         "mobile_no": clean_mobile,
         "email": raw_email.lower(),
         "category": raw_category,
@@ -773,7 +787,7 @@ def process_direct_bill(form_data: Dict[str, Any], template_path: str = None) ->
             "customer_id": clean["customer_id"],
             "consumer_name": clean["consumer_name"],
             "address": clean["address"],
-            "area": "Diu",
+            "area": clean.get("area", "Diu"),
             "legacy_no": session_legacy_no,
             "mobile_no": clean["mobile_no"],
             "email": clean["email"],

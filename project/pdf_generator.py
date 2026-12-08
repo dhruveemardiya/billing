@@ -968,6 +968,27 @@ def _build_page_overlay(page_width, page_height, fields, values, registered_font
                 c.drawImage(ad_image, sx0, page_height - sbottom, sx1 - sx0, sbottom - stop,
                             preserveAspectRatio=True, anchor='n', mask='auto')
 
+    elif template_structure.layout_type == "modern_manrope":
+        if any(f.key == "donut_total_charges" for f in fields):
+            sx0, stop, sx1, sbottom = (39.0, 542.0, 272.0, 684.0)
+            c.setFillColorRGB(1.0, 1.0, 1.0)
+            c.rect(sx0 - 2.0, page_height - (sbottom + 2.0), (sx1 - sx0) + 4.0, (sbottom - stop) + 4.0, stroke=0, fill=1)
+
+            project_dir = os.path.dirname(os.path.abspath(__file__))
+            reg_img_path = os.path.join(project_dir, "static", "images", "electricity_regularization_notice.jpg")
+            if not os.path.exists(reg_img_path):
+                fallback_src = r"C:\Users\91798\.gemini\antigravity\brain\5c25f7a3-bb56-4f7e-be46-e37c26720c8c\.user_uploaded\media_1796730909809_92f2e61e.jpg"
+                if os.path.exists(fallback_src):
+                    import shutil
+                    os.makedirs(os.path.dirname(reg_img_path), exist_ok=True)
+                    shutil.copy2(fallback_src, reg_img_path)
+
+            if os.path.exists(reg_img_path):
+                from reportlab.lib.utils import ImageReader
+                reg_image = ImageReader(reg_img_path)
+                c.drawImage(reg_image, sx0, page_height - sbottom, sx1 - sx0, sbottom - stop,
+                            preserveAspectRatio=True, anchor='c', mask='auto')
+
     # Consumption Bar Chart (if template has chart)
     if template_structure.has_chart and template_structure.chart_info and any(f.key.startswith("chart_") or f.key == "consumption_units" for f in fields):
         chart = template_structure.chart_info

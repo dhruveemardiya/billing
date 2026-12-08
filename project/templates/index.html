@@ -175,8 +175,17 @@
     }
 
     @keyframes livePulse {
-      0%, 100% { transform: scale(0.95); opacity: 0.8; }
-      50% { transform: scale(1.3); opacity: 1; }
+
+      0%,
+      100% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+
+      50% {
+        transform: scale(1.3);
+        opacity: 1;
+      }
     }
 
     .master-tag {
@@ -368,6 +377,17 @@
 
     .grid-full {
       grid-column: 1 / -1;
+    }
+
+    .area-address-row {
+      display: grid;
+      grid-template-columns: 3fr 7fr;
+      gap: 18px 20px;
+      align-items: start;
+    }
+
+    #direct-bill-section.theme-pgvcl .area-address-row {
+      grid-template-columns: 1fr;
     }
 
     .form-group {
@@ -593,7 +613,9 @@
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Bill Type Selector */
@@ -779,9 +801,11 @@
     .provider-specific-section {
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .provider-specific-section[style*="display: none"] {
       display: none !important;
     }
+
     .pgvcl-badge-blue {
       background: rgba(37, 99, 235, 0.12) !important;
       color: #2563eb !important;
@@ -1305,8 +1329,15 @@
     }
 
     @keyframes fadeInSlide {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .result-header {
@@ -1826,8 +1857,15 @@
     }
 
     @keyframes modalPop {
-      from { transform: scale(0.96); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
+      from {
+        transform: scale(0.96);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
     }
 
     .modal-header {
@@ -1882,6 +1920,7 @@
       .dashboard-card {
         padding: 24px;
       }
+
       .result-meta-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1909,6 +1948,7 @@
       }
 
       .grid-2col,
+      .area-address-row,
       .upload-grid,
       .stats-grid {
         grid-template-columns: 1fr;
@@ -1960,10 +2000,13 @@
   <div class="dashboard-page">
     <!-- Transmission Line Background Accents -->
     <svg class="bg-canvas" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 160 Q 360 220, 720 180 T 1440 140" stroke="rgba(16, 185, 129, 0.15)" stroke-width="1.5" stroke-dasharray="6 4" />
+      <path d="M0 160 Q 360 220, 720 180 T 1440 140" stroke="rgba(16, 185, 129, 0.15)" stroke-width="1.5"
+        stroke-dasharray="6 4" />
       <path d="M0 190 Q 360 250, 720 210 T 1440 170" stroke="rgba(5, 150, 105, 0.1)" stroke-width="1.5" />
-      <path d="M80 880 L120 480 L160 880 M95 560 L145 560 M90 640 L150 640" stroke="rgba(16, 185, 129, 0.22)" stroke-width="1.4" stroke-linecap="round" />
-      <path d="M1280 880 L1320 520 L1360 880 M1295 600 L1345 600" stroke="rgba(16, 185, 129, 0.18)" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M80 880 L120 480 L160 880 M95 560 L145 560 M90 640 L150 640" stroke="rgba(16, 185, 129, 0.22)"
+        stroke-width="1.4" stroke-linecap="round" />
+      <path d="M1280 880 L1320 520 L1360 880 M1295 600 L1345 600" stroke="rgba(16, 185, 129, 0.18)" stroke-width="1.4"
+        stroke-linecap="round" />
     </svg>
 
     <div class="container">
@@ -1971,7 +2014,8 @@
       <header class="dashboard-header">
         <div class="brand-group">
           <div class="brand-logo" aria-label="Electricity Bill Generator Logo">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
           </div>
@@ -2001,7 +2045,8 @@
             <span>Admin</span>
           </div>
           <a href="/logout" id="logout-btn" class="btn-logout" title="Sign out of session">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
               <polyline points="16 17 21 12 16 7"></polyline>
               <line x1="21" y1="12" x2="9" y2="12"></line>
@@ -2015,14 +2060,17 @@
       <main class="dashboard-card">
         <!-- Billing Mode Switcher -->
         <div class="mode-switcher" role="tablist">
-          <button type="button" class="mode-tab active" id="tab-direct-btn" role="tab" aria-selected="true" aria-controls="direct-bill-section">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="mode-tab active" id="tab-direct-btn" role="tab" aria-selected="true"
+            aria-controls="direct-bill-section">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+              stroke-linecap="round" stroke-linejoin="round">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
             <span>Direct Bill</span>
             <span class="mode-tab-badge">Instant</span>
           </button>
-          <button type="button" class="mode-tab" id="tab-excel-btn" role="tab" aria-selected="false" aria-controls="excel-batch-section">
+          <button type="button" class="mode-tab" id="tab-excel-btn" role="tab" aria-selected="false"
+            aria-controls="excel-batch-section">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <rect x="3" y="3" width="18" height="18" rx="2" />
               <path d="M3 9h18M9 21V9" />
@@ -2040,7 +2088,8 @@
               <div class="form-section-card bill-type-section-card" id="direct-bill-type-card">
                 <div class="section-header">
                   <div class="section-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                      stroke-linecap="round" stroke-linejoin="round">
                       <rect x="2" y="3" width="20" height="18" rx="2"></rect>
                       <path d="M7 8h10M7 12h10M7 16h6"></path>
                     </svg>
@@ -2052,14 +2101,17 @@
                   <span class="badge-tag highlight" id="direct-template-indicator">Template: Torrent Power</span>
                 </div>
 
-                <div class="bill-type-selector-grid" role="radiogroup" aria-label="Bill Type Selection" aria-required="true">
+                <div class="bill-type-selector-grid" role="radiogroup" aria-label="Bill Type Selection"
+                  aria-required="true">
                   <!-- Torrent Bill Choice -->
                   <label class="bill-type-card torrent selected" id="bill-type-torrent-card">
-                    <input type="radio" name="bill_type" id="bill_type_torrent" value="Torrent Bill" class="bill-type-radio-input" checked required>
+                    <input type="radio" name="bill_type" id="bill_type_torrent" value="Torrent Bill"
+                      class="bill-type-radio-input" checked required>
                     <div class="bill-type-content">
                       <div class="bill-type-main">
                         <div class="bill-type-logo-badge torrent" title="Torrent Power Logo">
-                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                           </svg>
                         </div>
@@ -2071,11 +2123,13 @@
 
                   <!-- PGVCL Bill Choice -->
                   <label class="bill-type-card pgvcl" id="bill-type-pgvcl-card">
-                    <input type="radio" name="bill_type" id="bill_type_pgvcl" value="PGVCL Bill" class="bill-type-radio-input" required>
+                    <input type="radio" name="bill_type" id="bill_type_pgvcl" value="PGVCL Bill"
+                      class="bill-type-radio-input" required>
                     <div class="bill-type-content">
                       <div class="bill-type-main">
                         <div class="bill-type-logo-badge pgvcl" title="PGVCL Official Logo">
-                          <img src="{{ url_for('static', filename='images/pgvcl_logo.png') }}" alt="PGVCL Logo" class="bill-type-logo-img" />
+                          <img src="{{ url_for('static', filename='images/pgvcl_logo.png') }}" alt="PGVCL Logo"
+                            class="bill-type-logo-img" />
                         </div>
                         <div class="bill-type-name">PGVCL Bill</div>
                       </div>
@@ -2089,7 +2143,8 @@
               <div class="form-section-card" id="consumer-info-section">
                 <div class="section-header">
                   <div class="section-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
                       <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                       <circle cx="12" cy="7" r="4" />
                     </svg>
@@ -2107,7 +2162,8 @@
                       <span id="cust-id-label-text">Customer ID <span class="req-star">*</span></span>
                       <span class="badge-tag" id="cust-id-badge-tag">Torrent Service No</span>
                     </label>
-                    <input type="text" id="direct_customer_id" name="customer_id" class="form-control" placeholder="e.g. 743200550" required>
+                    <input type="text" id="direct_customer_id" name="customer_id" class="form-control"
+                      placeholder="e.g. 743200550" required>
                   </div>
 
                   <!-- Consumer Name -->
@@ -2115,15 +2171,33 @@
                     <label for="direct_consumer_name" class="form-input-label">
                       <span>Consumer Name <span class="req-star">*</span></span>
                     </label>
-                    <input type="text" id="direct_consumer_name" name="consumer_name" class="form-control" placeholder="e.g. CHHABILKUMAR RAMGI" required>
+                    <input type="text" id="direct_consumer_name" name="consumer_name" class="form-control"
+                      placeholder="e.g. CHHABILKUMAR RAMGI" required>
                   </div>
 
-                  <!-- Billing Address (Full Width) -->
-                  <div class="form-group grid-full">
-                    <label for="direct_address" class="form-input-label">
-                      <span>Billing Address <span class="req-star">*</span></span>
-                    </label>
-                    <textarea id="direct_address" name="address" class="form-control" rows="2" placeholder="e.g. ADITYA BIRLA HOSPITAL ROAD BAJRANG VADI" required></textarea>
+                  <!-- Area (30% Left) & Billing Address (70% Right) -->
+                  <div class="grid-full area-address-row">
+                    <!-- Area (Torrent NEW DEMONEWPDF only) -->
+                    <div class="form-group" id="area-form-group">
+                      <label for="direct_area" class="form-input-label">
+                        <span>Area <span class="req-star">*</span></span>
+                      </label>
+                      <select id="direct_area" name="area" class="form-control" required>
+                        <option value="Ahmedabad">Ahmedabad</option>
+                        <option value="Diu" selected>Diu</option>
+                        <option value="Daman">Daman</option>
+                        <option value="Veraval">Veraval</option>
+                      </select>
+                    </div>
+
+                    <!-- Billing Address -->
+                    <div class="form-group">
+                      <label for="direct_address" class="form-input-label">
+                        <span>Billing Address <span class="req-star">*</span></span>
+                      </label>
+                      <textarea id="direct_address" name="address" class="form-control" rows="2"
+                        placeholder="e.g. ADITYA BIRLA HOSPITAL ROAD BAJRANG VADI" required></textarea>
+                    </div>
                   </div>
 
                   <!-- Mobile Number -->
@@ -2131,7 +2205,8 @@
                     <label for="direct_mobile_no" class="form-input-label">
                       <span>Mobile Number <span class="req-star">*</span></span>
                     </label>
-                    <input type="tel" id="direct_mobile_no" name="mobile_no" class="form-control" placeholder="10-digit mobile number" maxlength="10" required>
+                    <input type="tel" id="direct_mobile_no" name="mobile_no" class="form-control"
+                      placeholder="10-digit mobile number" maxlength="10" required>
                   </div>
 
                   <!-- Email Address -->
@@ -2140,7 +2215,8 @@
                       <span>Email Address</span>
                       <span class="badge-tag">Optional</span>
                     </label>
-                    <input type="email" id="direct_email" name="email" class="form-control" placeholder="consumer@gmail.com">
+                    <input type="email" id="direct_email" name="email" class="form-control"
+                      placeholder="consumer@gmail.com">
                   </div>
 
                   <!-- Category -->
@@ -2172,12 +2248,14 @@
               <div id="torrent-config-section" style="display:none;" aria-hidden="true"></div>
 
               <!-- PGVCL-Specific Section (Visible only when PGVCL Bill is selected) -->
-              <div id="pgvcl-config-section" class="provider-specific-section pgvcl-only-section" style="display: none;">
+              <div id="pgvcl-config-section" class="provider-specific-section pgvcl-only-section"
+                style="display: none;">
                 <div class="form-section-card">
                   <div class="section-header">
                     <div class="section-icon pgvcl-icon">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.3">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
                       </svg>
                     </div>
                     <div class="section-title-wrap">
@@ -2191,28 +2269,32 @@
                       <label for="direct_village_name" class="form-input-label">
                         <span>Village Name</span>
                       </label>
-                      <input type="text" id="direct_village_name" name="village_name" class="form-control pgvcl-input" placeholder="e.g. VERAVAL">
+                      <input type="text" id="direct_village_name" name="village_name" class="form-control pgvcl-input"
+                        placeholder="e.g. VERAVAL">
                     </div>
 
                     <div class="form-group pgvcl-field-group">
                       <label for="direct_village" class="form-input-label">
                         <span>Village</span>
                       </label>
-                      <input type="text" id="direct_village" name="village" class="form-control pgvcl-input" placeholder="e.g. Veraval (M+OG) V">
+                      <input type="text" id="direct_village" name="village" class="form-control pgvcl-input"
+                        placeholder="e.g. Veraval (M+OG) V">
                     </div>
 
                     <div class="form-group pgvcl-field-group">
                       <label for="direct_taluka" class="form-input-label">
                         <span>Taluka (TA)</span>
                       </label>
-                      <input type="text" id="direct_taluka" name="taluka" class="form-control pgvcl-input" placeholder="e.g. Veraval">
+                      <input type="text" id="direct_taluka" name="taluka" class="form-control pgvcl-input"
+                        placeholder="e.g. Veraval">
                     </div>
 
                     <div class="form-group pgvcl-field-group">
                       <label for="direct_district" class="form-input-label">
                         <span>District</span>
                       </label>
-                      <input type="text" id="direct_district" name="district" class="form-control pgvcl-input" placeholder="e.g. GIR SOMNATH">
+                      <input type="text" id="direct_district" name="district" class="form-control pgvcl-input"
+                        placeholder="e.g. GIR SOMNATH">
                     </div>
                   </div>
                 </div>
@@ -2222,7 +2304,8 @@
               <div class="form-section-card" id="billing-period-section">
                 <div class="section-header">
                   <div class="section-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                       <line x1="16" y1="2" x2="16" y2="6"></line>
                       <line x1="8" y1="2" x2="8" y2="6"></line>
@@ -2241,17 +2324,20 @@
                     <label for="direct_start_month" class="form-input-label">
                       <span>Start Billing Month <span class="req-star">*</span></span>
                     </label>
-                    <input type="month" id="direct_start_month" name="start_month" class="form-control" value="2025-06" required>
+                    <input type="month" id="direct_start_month" name="start_month" class="form-control" value="2025-06"
+                      required>
                     <span class="field-hint">Select any valid month and year.</span>
                   </div>
 
                   <!-- End Billing Month -->
                   <div class="form-group">
                     <label for="direct_end_month" class="form-input-label">
-                      <span>End Billing Month <span style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">(Optional)</span></span>
+                      <span>End Billing Month <span
+                          style="font-size: 0.72rem; font-weight: normal; color: var(--text-muted);">(Optional)</span></span>
                     </label>
                     <input type="month" id="direct_end_month" name="end_month" class="form-control" value="2025-06">
-                    <span class="field-hint">Defaults to Start Month. Select a later month for a multi-month range.</span>
+                    <span class="field-hint">Defaults to Start Month. Select a later month for a multi-month
+                      range.</span>
                   </div>
                 </div>
               </div>
@@ -2260,8 +2346,10 @@
               <div class="form-section-card" id="meter-consumption-section">
                 <div class="section-header">
                   <div class="section-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                      <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="2.2">
+                      <path
+                        d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
                     </svg>
                   </div>
                   <div class="section-title-wrap">
@@ -2276,7 +2364,8 @@
                     <label for="direct_start_reading" class="form-input-label">
                       <span>Start Reading (kWh) <span class="req-star">*</span></span>
                     </label>
-                    <input type="number" id="direct_start_reading" name="start_reading" class="form-control" placeholder="e.g. 5431" min="0" step="1" required>
+                    <input type="number" id="direct_start_reading" name="start_reading" class="form-control"
+                      placeholder="e.g. 5431" min="0" step="1" required>
                     <span class="field-hint">Meter reading before the first billing period</span>
                   </div>
 
@@ -2285,8 +2374,10 @@
                     <label for="direct_units" class="form-input-label">
                       <span>Reference Units Consumed <span class="req-star">*</span></span>
                     </label>
-                    <input type="number" id="direct_units" name="units" class="form-control" placeholder="e.g. 700" min="1" step="1" required>
-                    <span class="field-hint">Approximate monthly consumption. Each generated month receives a realistic variation.</span>
+                    <input type="number" id="direct_units" name="units" class="form-control" placeholder="e.g. 700"
+                      min="1" step="1" required>
+                    <span class="field-hint">Approximate monthly consumption. Each generated month receives a realistic
+                      variation.</span>
                   </div>
                 </div>
 
@@ -2294,7 +2385,8 @@
                 <div class="derived-reading-card">
                   <div class="derived-reading-left">
                     <div class="derived-icon" title="Derived Reading">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.3">
                         <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                       </svg>
                     </div>
@@ -2328,7 +2420,8 @@
 
             <!-- Submit CTA -->
             <button type="submit" class="btn-generate" id="direct-generate-btn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
               </svg>
               <span id="direct-btn-label">Generate Bill</span>
@@ -2342,7 +2435,9 @@
           <div class="bill-result-card theme-torrent" id="direct-result-card">
             <div class="result-header">
               <span class="result-badge">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
                 <span id="result-status-title">Bill Generated & Verified (Checks A–J Passed)</span>
               </span>
               <span class="badge-tag highlight" id="result-bill-no">Bill No: -</span>
@@ -2375,11 +2470,15 @@
 
               <div class="result-actions">
                 <button type="button" class="btn-preview" id="direct-preview-btn">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
                   <span>Preview PDF</span>
                 </button>
                 <a href="#" class="btn-download-pdf" id="direct-download-btn">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                    stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                     <polyline points="7 10 12 15 17 10"></polyline>
                     <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -2398,7 +2497,8 @@
                 </div>
                 <div class="batch-actions-right">
                   <a href="#" class="btn-download-zip" id="batch-zip-download-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                      stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                       <polyline points="7 10 12 15 17 10"></polyline>
                       <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -2470,11 +2570,13 @@
 
               <div class="bill-type-selector-grid" role="radiogroup" aria-label="Batch Bill Type Selection">
                 <label class="bill-type-card torrent selected" id="batch-bill-type-torrent-card">
-                  <input type="radio" name="batch_bill_type" value="Torrent Bill" class="batch-bill-type-radio" checked required>
+                  <input type="radio" name="batch_bill_type" value="Torrent Bill" class="batch-bill-type-radio" checked
+                    required>
                   <div class="bill-type-content">
                     <div class="bill-type-main">
                       <div class="bill-type-logo-badge torrent" title="Torrent Power Logo">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                           <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                         </svg>
                       </div>
@@ -2488,7 +2590,8 @@
                   <div class="bill-type-content">
                     <div class="bill-type-main">
                       <div class="bill-type-logo-badge pgvcl" title="PGVCL Official Logo">
-                        <img src="{{ url_for('static', filename='images/pgvcl_logo.png') }}" alt="PGVCL Logo" class="bill-type-logo-img" />
+                        <img src="{{ url_for('static', filename='images/pgvcl_logo.png') }}" alt="PGVCL Logo"
+                          class="bill-type-logo-img" />
                       </div>
                       <div class="bill-type-name">PGVCL Bill</div>
                     </div>
@@ -2509,8 +2612,10 @@
                     </svg>
                     1. Consumer Data (Excel) <span class="req-star">*</span>
                   </span>
-                  <a href="/download-template" class="btn-download-template" id="download-template-btn" title="Download Excel template">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <a href="/download-template" class="btn-download-template" id="download-template-btn"
+                    title="Download Excel template">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                      stroke-linecap="round" stroke-linejoin="round">
                       <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                       <polyline points="7 10 12 15 17 10"></polyline>
                       <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -2819,6 +2924,8 @@
 
       const torrentSection = document.getElementById("torrent-config-section");
       const pgvclSection = document.getElementById("pgvcl-config-section");
+      const areaFormGroup = document.getElementById("area-form-group");
+      const areaSelect = document.getElementById("direct_area");
 
       const custIdLabel = document.getElementById("cust-id-label-text");
       const custIdBadge = document.getElementById("cust-id-badge-tag");
@@ -2856,6 +2963,13 @@
             el.disabled = true;
             el.required = false;
           });
+        }
+
+        // Hide Area dropdown for PGVCL Bill
+        if (areaFormGroup) areaFormGroup.style.display = "none";
+        if (areaSelect) {
+          areaSelect.disabled = true;
+          areaSelect.required = false;
         }
 
         // Dynamic labels, placeholders, and badges
@@ -2903,6 +3017,13 @@
             el.disabled = true;
             el.required = false;
           });
+        }
+
+        // Show Area dropdown for Torrent Bill (NEW DEMONEWPDF)
+        if (areaFormGroup) areaFormGroup.style.display = "";
+        if (areaSelect) {
+          areaSelect.disabled = false;
+          areaSelect.required = true;
         }
 
         // Dynamic labels, placeholders, and badges
@@ -3005,6 +3126,11 @@
         if (vVillage) payload.village = vVillage;
         if (vTaluka) payload.taluka = vTaluka;
         if (vDistrict) payload.district = vDistrict;
+      } else {
+        const areaEl = document.getElementById("direct_area");
+        if (areaEl && areaEl.value) {
+          payload.area = areaEl.value;
+        }
       }
 
       directGenerateBtn.disabled = true;
@@ -3094,7 +3220,7 @@
 
           document.getElementById("result-bill-no").textContent = `Bill No: ${summary.bill_no}`;
           document.getElementById("result-cust-id").textContent = summary.customer_id;
-          
+
           const resultBillTypeEl = document.getElementById("result-bill-type");
           if (resultBillTypeEl) {
             const billTypeDisplay = data.bill_type || selectedBillType;
