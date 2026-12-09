@@ -2,6 +2,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from typing import List, Optional, Dict
 import os
+import math
 import hashlib
 import legacy_store
 
@@ -251,7 +252,8 @@ def build_field_values(consumer: dict, bill, consumption_history: dict = None, t
 
     # SINGLE SOURCE OF TRUTH (Requirement 1 & 3):
     # Donut components derive directly from the computed BillCalculation object.
-    govt_duty = bill.govt_duty
+    is_dnhdd_2026 = bool(getattr(bill, "is_dnhdd_2026", False))
+    govt_duty = 0.0 if is_dnhdd_2026 else bill.govt_duty
     donut_chart = compute_donut_component_data(
         fixed_charges=bill.fixed_charges,
         energy_charges=bill.energy_charges,
@@ -332,7 +334,10 @@ def build_field_values(consumer: dict, bill, consumption_history: dict = None, t
             f"Thank you for your previous payment of ₹{float(prev_amt):,.2f} on {previous_payment_date}."
             if prev_amt and previous_payment_date else ""
         ),
-        "headline_due_amount": f"₹{bill.total_amount_due:,.2f}",
+        "headline_due_amount": (
+            f"₹{float(math.floor(bill.total_amount_due)):,.2f}"
+            if is_dnhdd_2026 else f"₹{bill.total_amount_due:,.2f}"
+        ),
         "due_by_date": due_date_str,
         "security_deposit_held": _format_currency(consumer.get("security_deposit") or 0),
         "additional_security": _format_currency(consumer.get("additional_security") or 0),
@@ -377,4 +382,5 @@ def build_field_values(consumer: dict, bill, consumption_history: dict = None, t
     }
     values["_bill_total_amount_due"] = bill.total_amount_due
     values["_bill_amount_after_due_date"] = bill.amount_after_due_date
+    values["_is_dnhdd_2026"] = is_dnhdd_2026
     return values

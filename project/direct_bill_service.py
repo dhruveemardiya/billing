@@ -639,6 +639,8 @@ def process_direct_bill(form_data: Dict[str, Any], template_path: str = None) ->
     prev_sim_consumer = {
         "customer_id": clean["customer_id"],
         "consumer_name": clean["consumer_name"],
+        "area": clean.get("area", "Diu"),
+        "bill_type": clean.get("bill_type", "Torrent Bill"),
         "category": clean["category"],
         "billing_mode": "60" if clean["billing_cycle"] == "Bi-Monthly" else "30",
         "billing_month": f"{prev_period_m} {prev_period_y}",
@@ -784,6 +786,7 @@ def process_direct_bill(form_data: Dict[str, Any], template_path: str = None) ->
         hl_bar_idx = 11  # Current bill is always the rightmost bar (bar 11)
 
         consumer = {
+            "bill_type": clean.get("bill_type", "Torrent Bill"),
             "customer_id": clean["customer_id"],
             "consumer_name": clean["consumer_name"],
             "address": clean["address"],
@@ -992,6 +995,14 @@ def process_direct_bill(form_data: Dict[str, Any], template_path: str = None) ->
         zip_path = os.path.join(config.OUTPUT_FOLDER, f"{job_id}.zip")
         zip_directory(output_dir, zip_path)
         zip_download_url = f"/api/download-direct-batch-zip/{job_id}"
+
+    # For Diu & Daman Torrent bills, display newest bill (e.g. August 2026) above older bills (e.g. July 2026)
+    is_dnhdd_city = (
+        clean.get("bill_type") != "PGVCL Bill"
+        and str(clean.get("area") or "").strip().lower() in ("diu", "daman")
+    )
+    if is_dnhdd_city and len(bills) > 1:
+        bills.reverse()
 
     primary_bill = bills[0]
     return {

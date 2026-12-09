@@ -34,6 +34,8 @@ class BillCalculation:
     govt_duty: float = 0.0
     charges_before_duty: float = 0.0
     total_charges: float = 0.0
+    regulatory_surcharge: float = 0.0
+    is_dnhdd_2026: bool = False
     arrear: float = 0.0
     other_debit_credit: float = 0.0
     prompt_rebate: float = 0.0
@@ -116,7 +118,136 @@ def calculate_amount_after_due_date(total_amount_due, delay_surcharge):
     return _round(total_amount_due + delay_surcharge)
 
 
+def is_dnhdd_2026_bill(consumer: dict) -> bool:
+    """Return True only for Diu/Daman Torrent bills from August 2026 onwards."""
+    if not isinstance(consumer, dict):
+        return False
+    area = str(consumer.get("area") or "").strip().lower()
+    if area not in getattr(config, "DNHDD_CITIES", ("diu", "daman")):
+        return False
+    if "pgvcl" in str(consumer.get("bill_type") or "").lower():
+        return False
+    from template_detector import parse_billing_month_year
+    m, y = parse_billing_month_year(consumer)
+    if y is not None and m is not None:
+        return (y, m) >= (2026, 8)
+    return False
+
+
+def _compute_dnhdd_2026_bill(consumer: dict) -> BillCalculation:
+    """
+    Calculates DNHDD (Diu & Daman) bill matching dddemobill.pdf (w.e.f. 01.04.2026):
+      - Fixed Charges = Sanctioned Load x Fixed Rate (10.00 for LTDS2 / Domestic)
+      - Energy Charges = LTDS2 slabs (0-100: 1.85, 101-200: 2.50, 201-300: 3.15, 301-400: 3.25, 401+: 3.80)
+      - Regulatory Surcharge = 8.77% of (FC + EC)
+      - FPPCA Charges = 12.98% of (FC + EC)
+      - Total Charges = FC + EC + Regulatory Surcharge + FPPCA
+      - Total Amount Due = Total Charges + Arrear + Other Debit/Credit + Delay Payment Surcharge
+    """
+    sanctioned_load_kw = parse_sanctioned_load(consumer.get("sanctioned_load"))
+    units = float(consumer.get("units") or 0)
+    category_key = resolve_category_key(consumer.get("category", ""))
+
+    # Energy charges using DNHDD LTDS2 slabs
+    slabs = config.DNHDD_ENERGY_TARIFF_SLABS.get(
+        category_key, config.DNHDD_ENERGY_TARIFF_SLABS[config.DEFAULT_CATEGORY]
+    )
+    remaining_units = float(units)
+    lower_bound = 0
+    ec_total = 0.0
+    breakdown = []
+    for upper_bound, rate in slabs:
+        if remaining_units <= 0:
+            break
+        units_in_slab = remaining_units if upper_bound is None else min(remaining_units, upper_bound - lower_bound)
+        if units_in_slab <= 0:
+            lower_bound = upper_bound if upper_bound is not None else lower_bound
+            continue
+        amt = units_in_slab * rate
+        ec_total += amt
+        breakdown.append((f"{lower_bound+1}-{upper_bound}", units_in_slab, rate, _round(amt)))
+        remaining_units -= units_in_slab
+        lower_bound = upper_bound if upper_bound is not None else lower_bound
+    calc_energy = _round(ec_total)
+
+    if consumer.get("energy_charges") is not None:
+        try:
+            energy_charges = _round(consumer["energy_charges"])
+        except (ValueError, TypeError):
+            energy_charges = calc_energy
+    else:
+        energy_charges = calc_energy
+
+    # Fixed charges
+    fixed_rate = config.DNHDD_FIXED_CHARGE_RATE_PER_KW.get(category_key, config.DEFAULT_FIXED_CHARGE_RATE_PER_KW)
+    calc_fixed = _round(sanctioned_load_kw * fixed_rate)
+    if consumer.get("fixed_charges") is not None:
+        try:
+            fixed_charges = _round(consumer["fixed_charges"])
+        except (ValueError, TypeError):
+            fixed_charges = calc_fixed
+    else:
+        fixed_charges = calc_fixed
+
+    # Regulatory Surcharge @ 8.77% of (FC + EC)
+    reg_surcharge = _round((fixed_charges + energy_charges) * (config.DNHDD_REGULATORY_SURCHARGE_PERCENT / 100.0))
+
+    # FPPCA Charges @ 12.98% of (FC + EC)
+    calc_fppca = _round((fixed_charges + energy_charges) * (config.DNHDD_FPPCA_PERCENT / 100.0))
+    if consumer.get("fppca_charges") is not None:
+        try:
+            fppca_charges = _round(consumer["fppca_charges"])
+        except (ValueError, TypeError):
+            fppca_charges = calc_fppca
+    else:
+        fppca_charges = calc_fppca
+
+    charges_before_duty = _round(fixed_charges + energy_charges + fppca_charges)
+    total_charges = _round(fixed_charges + energy_charges + reg_surcharge + fppca_charges)
+
+    arrear = float(consumer.get("arrear", 0) or 0)
+    other_debit_credit = float(consumer.get("other_debit_credit", 0) or 0)
+    if consumer.get("delayed_payment_charges") is not None:
+        try:
+            delay_surcharge = _round(consumer["delayed_payment_charges"])
+        except (ValueError, TypeError):
+            delay_surcharge = 0.0
+    else:
+        delay_surcharge = 0.0
+
+    total_amount_due = _round(total_charges + arrear + other_debit_credit + delay_surcharge)
+    if consumer.get("total_amount") is not None:
+        try:
+            total_amount_due = _round(consumer["total_amount"])
+        except (ValueError, TypeError):
+            pass
+
+    return BillCalculation(
+        sanctioned_load_kw=sanctioned_load_kw,
+        units_consumed=units,
+        category_key=category_key,
+        fixed_charges=fixed_charges,
+        energy_charges=energy_charges,
+        energy_slab_breakdown=breakdown,
+        fppca_charges=fppca_charges,
+        govt_duty=0.0,
+        regulatory_surcharge=reg_surcharge,
+        is_dnhdd_2026=True,
+        charges_before_duty=charges_before_duty,
+        total_charges=total_charges,
+        arrear=arrear,
+        other_debit_credit=other_debit_credit,
+        prompt_rebate=0.0,
+        advance_rebate=0.0,
+        total_amount_due=total_amount_due,
+        delay_surcharge=delay_surcharge,
+        amount_after_due_date=total_amount_due,
+    )
+
+
 def compute_bill(consumer: dict) -> BillCalculation:
+    if is_dnhdd_2026_bill(consumer):
+        return _compute_dnhdd_2026_bill(consumer)
     sanctioned_load_kw = parse_sanctioned_load(consumer.get("sanctioned_load"))
     units = float(consumer.get("units") or 0)
     category_key = resolve_category_key(consumer.get("category", ""))

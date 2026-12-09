@@ -114,3 +114,32 @@ MINIMUM_DYNAMIC_UNITS = 10                  # Absolute floor for consumed units
 # Maximum number of billing periods allowed per session.
 # Set to None (or 0) for unlimited billing periods generation.
 MAX_DIRECT_BILL_PERIODS = None
+
+# --------------------------------------------------------------------------
+# DNHDD (Diu & Daman) Tariff Constants (dddemobill.pdf, w.e.f. 01.04.2026)
+# --------------------------------------------------------------------------
+DNHDD_CITIES = ("diu", "daman")
+DNHDD_REGULATORY_SURCHARGE_PERCENT = 8.77
+DNHDD_FPPCA_PERCENT = 12.98
+DNHDD_FIXED_CHARGE_RATE_PER_KW = {
+    "DOMESTIC": 10.00,
+    "NON-DOMESTIC": 20.00,
+    "COMMERCIAL": 20.00,
+}
+DNHDD_ENERGY_TARIFF_SLABS = {
+    "DOMESTIC": [
+        (100, 1.85),
+        (200, 2.50),
+        (300, 3.15),
+        (400, 3.25),
+        (None, 3.80),
+    ],
+    "NON-DOMESTIC": [
+        (100, 3.65),
+        (None, 4.75),
+    ],
+    "COMMERCIAL": [
+        (100, 3.65),
+        (None, 4.75),
+    ],
+}

@@ -1128,7 +1128,9 @@ def validate_bill_generation_data(values: dict, bill, consumer: dict, consumptio
 
     # Check C: Donut component sum is correct
     donut_total = float(values.get("donut_total_amount") or 0)
-    sum_components = round(bill.fixed_charges + bill.energy_charges + bill.fppca_charges + bill.govt_duty, 2)
+    is_dnhdd_2026 = bool(values.get("_is_dnhdd_2026"))
+    duty_in_donut = 0.0 if is_dnhdd_2026 else bill.govt_duty
+    sum_components = round(bill.fixed_charges + bill.energy_charges + bill.fppca_charges + duty_in_donut, 2)
     if abs(donut_total - sum_components) > 0.02:
         raise ValueError(f"[CHECK C FAILED] Donut total {donut_total} != sum of components {sum_components}")
 
@@ -1183,7 +1185,11 @@ def validate_bill_generation_data(values: dict, bill, consumer: dict, consumptio
 
     # Check J: PDF headline amount matches bill total
     headline_clean = float(str(values.get("headline_due_amount", "")).replace(",", "").lstrip("₹").strip())
-    if abs(headline_clean - bill.total_amount_due) > 0.02 and abs(headline_clean - round(bill.total_amount_due)) > 0.02:
+    if is_dnhdd_2026:
+        diff_floor = round(bill.total_amount_due - headline_clean, 2)
+        if diff_floor < -0.02 or diff_floor >= 1.0:
+            raise ValueError(f"[CHECK J FAILED] DNHDD floored headline {headline_clean} != floor({bill.total_amount_due})")
+    elif abs(headline_clean - bill.total_amount_due) > 0.02 and abs(headline_clean - round(bill.total_amount_due)) > 0.02:
         raise ValueError(f"[CHECK J FAILED] Headline amount {headline_clean} != bill total {bill.total_amount_due}")
 
     print(f"[PRE-FLIGHT VALIDATION] Successfully verified checks A-J for Customer {consumer.get('customer_id')}")
@@ -1856,6 +1862,11 @@ def generate_bill_pdf(template_path: Optional[str] = None, consumer: dict = None
     is_pgvcl = template_structure.layout_type == "pgvcl" or template_path.lower().endswith((".jpeg", ".jpg", ".png"))
     if is_pgvcl:
         return _generate_pgvcl_bill_pdf(template_path, consumer, bill, values, output_path, template_structure)
+
+    # Check for DNHDD (Diu & Daman, August 2026+) layout matching dddemobill.pdf
+    if getattr(bill, "is_dnhdd_2026", False):
+        import dnhdd_pdf_generator
+        return dnhdd_pdf_generator.generate_dnhdd_bill_pdf(consumer, bill, values, output_path)
 
     reader = PdfReader(template_path)
     registered_fonts = font_manager.ensure_template_fonts_registered(template_path)
